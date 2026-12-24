@@ -27,7 +27,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-> **Note:** Make sure `Anime4K`, `ArtCNN`, and `CfL_Prediction` `.glsl` shaders are placed inside `~/.config/mpv/shaders/`.
+> **Auto-Installer / Otomatik Kurulum:** `./install.sh` automatically downloads missing `Anime4K`, `ArtCNN`, and `CfL_Prediction` shaders into `~/.config/mpv/shaders/`.
 
 ---
 
