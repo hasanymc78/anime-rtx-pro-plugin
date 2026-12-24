@@ -21,7 +21,7 @@
 ## Quick Installation / Hızlı Kurulum
 
 ```bash
-git clone https://github.com/hasanymc78/anime-rtx-pro-plugin/hasanymc78/anime-rtx-pro-plugin
+git clone https://github.com/hasanymc78/anime-rtx-pro-plugin.git/hasanymc78/anime-rtx-pro-plugin
 cd anime-rtx-pro-plugin
 chmod +x install.sh
 ./install.sh
