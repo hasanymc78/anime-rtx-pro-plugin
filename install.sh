@@ -15,7 +15,7 @@ GH_BASE="https://github.com"
 echo "2/4: Anime4K v4 shaderlari kontrol ediliyor..."
 if [ ! -f "$SH/Anime4K_Upscale_CNN_x2_VL.glsl" ]; then
     if curl -fsSL "${GH_BASE}/bloc97/Anime4K/releases/download/v4.0.1/Anime4K_v4.0.zip" -o /tmp/a4k_v4.zip; then
-        python3 -c "import zipfile; zipfile.ZipFile("/tmp/a4k_v4.zip").extractall("$SH")"
+        python3 -c 'import zipfile, os; zipfile.ZipFile("/tmp/a4k_v4.zip").extractall(os.path.expanduser("~/.config/mpv/shaders"))'
         rm -f /tmp/a4k_v4.zip
     else
         echo "Uyari: Anime4K otomatik indirilemedi, manuel olarak ~/.config/mpv/shaders/ icine ekleyebilirsiniz."
