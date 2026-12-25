@@ -1,9 +1,9 @@
 # anime-rtx-pro
 > [!IMPORTANT]
-> **Otomatik GPU Seçimi Hakkında Önemli Bildiri / Important Notice on Automatic GPU Selection:**
-> `install.sh` tarafından kurulan otomatik en güçlü GPU seçici (`~/.local/bin/mpv`), bazı Linux dağıtımlarında, Wayland/X11 oturumlarında veya özel sürücü yapılandırmalarında varsayılan `PATH` önceliği nedeniyle otomatik devreye girmeyebilir.
-> * **Çözüm (Linux / `fish` & `bash`):** `~/.local/bin` dizininin `PATH` içinde olduğundan emin olun (`fish_add_path ~/.local/bin` veya `export PATH="$HOME/.local/bin:$PATH"`).
-> * **Manuel Başlatma:** Otomatik seçim çalışmazsa NVIDIA için `__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only mpv video.mkv`, harici AMD GPU için `DRI_PRIME=1 mpv video.mkv` komutunu kullanabilirsiniz.
+> **Important Notice on Automatic GPU Selection:**
+> The automatic strongest-GPU wrapper (`~/.local/bin/mpv`) installed by `install.sh` may not trigger automatically on certain Linux distributions, Wayland/X11 sessions, or custom driver setups due to `PATH` priority.
+> * **Fix (`fish` & `bash`):** Ensure `~/.local/bin` is included in your `PATH` (`fish_add_path ~/.local/bin` or `export PATH="$HOME/.local/bin:$PATH"`).
+> * **Manual Fallback:** If automatic selection does not work, launch manually with `__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only mpv video.mkv` for NVIDIA, or `DRI_PRIME=1 mpv video.mkv` for discrete AMD GPUs.
 
 
 **Smart Resolution-Aware 4K AI Upscale, Studio Atmosphere v7 & 3D Spatial Audio Plugin for mpv (Linux / Vulkan / NVIDIA & AMD)**
