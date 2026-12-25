@@ -1,4 +1,10 @@
 # anime-rtx-pro
+> [!IMPORTANT]
+> **Otomatik GPU Seçimi Hakkında Önemli Bildiri / Important Notice on Automatic GPU Selection:**
+> `install.sh` tarafından kurulan otomatik en güçlü GPU seçici (`~/.local/bin/mpv`), bazı Linux dağıtımlarında, Wayland/X11 oturumlarında veya özel sürücü yapılandırmalarında varsayılan `PATH` önceliği nedeniyle otomatik devreye girmeyebilir.
+> * **Çözüm (Linux / `fish` & `bash`):** `~/.local/bin` dizininin `PATH` içinde olduğundan emin olun (`fish_add_path ~/.local/bin` veya `export PATH="$HOME/.local/bin:$PATH"`).
+> * **Manuel Başlatma:** Otomatik seçim çalışmazsa NVIDIA için `__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only mpv video.mkv`, harici AMD GPU için `DRI_PRIME=1 mpv video.mkv` komutunu kullanabilirsiniz.
+
 
 **Smart Resolution-Aware 4K AI Upscale, Studio Atmosphere v7 & 3D Spatial Audio Plugin for mpv (Linux / Vulkan / NVIDIA & AMD)**
 
