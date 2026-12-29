@@ -3,17 +3,50 @@ set -e
 START_TIME=$SECONDS
 CONF="$HOME/.config/mpv"
 SH="$CONF/shaders"
+CACHE="$HOME/.cache/mpv-shaders"
 BIN="$HOME/.local/bin"
 APP="$HOME/.local/share/applications"
 
-mkdir -p "$CONF/scripts" "$CONF/script-opts" "$SH" "$BIN" "$APP"
-echo "Baslatildi | Tahmini bitme suresi: ~5 sn"
+mkdir -p "$CONF/scripts" "$CONF/script-opts" "$SH" "$CACHE" "$BIN" "$APP"
+echo "Starting installation | Estimated time: ~5 sec"
 
 cp -f scripts/anime_rtx_pro.lua "$CONF/scripts/"
 cp -f script-opts/anime_rtx_pro.conf "$CONF/script-opts/"
 cp -f shaders/*.glsl "$SH/" 2>/dev/null || true
 
-# 1. Akilli GPU Secici Baslatici (~/.local/bin/mpv)
+if [ ! -f "$CONF/mpv.conf" ]; then
+cat << EOF > "$CONF/mpv.conf"
+vo=gpu-next
+gpu-api=vulkan
+vulkan-async-compute=yes
+vulkan-async-transfer=yes
+vulkan-queue-count=3
+profile=high-quality
+gpu-shader-cache=yes
+gpu-shader-cache-dir="$CACHE"
+scale=ewa_lanczossharp
+cscale=ewa_lanczossoft
+dscale=mitchell
+linear-downscaling=no
+scale-antiring=0.85
+cscale-antiring=0.85
+correct-downscaling=yes
+sigmoid-upscaling=yes
+dither-depth=auto
+dither=fruit
+deband=yes
+deband-iterations=3
+deband-threshold=40
+deband-range=20
+deband-grain=28
+interpolation=no
+cache=yes
+demuxer-max-bytes=1024M
+demuxer-readahead-secs=60
+hr-seek=yes
+EOF
+fi
+
 cat << "EOF" > "$BIN/mpv"
 #!/bin/bash
 REAL_MPV="/usr/bin/mpv"
@@ -33,7 +66,6 @@ fi
 EOF
 chmod +x "$BIN/mpv"
 
-# 2. Masaustu / Dosya Yoneticisi Kisayolu (Cift tiklamada da en guclu GPU kullanilir)
 cat << EOF > "$APP/mpv-anime-pro.desktop"
 [Desktop Entry]
 Type=Application
@@ -46,12 +78,10 @@ Categories=AudioVideo;Video;Player;TV;
 MimeType=video/x-matroska;video/mp4;video/webm;video/avi;video/x-msvideo;video/quicktime;video/mpeg;
 EOF
 
-# 3. Shader paketlerini otomatik indir
 GH="https://github.com"
-RAW="https://githubusercontent.com"
+RAW="https://raw.githubusercontent.com"
 
 if [ ! -f "$SH/Anime4K_Upscale_CNN_x2_VL.glsl" ]; then
-    echo "Anime4K v4 indiriliyor..."
     curl -fsSL --max-time 30 "$GH/bloc97/Anime4K/releases/download/v4.0.1/Anime4K_v4.0.zip" -o /tmp/a4k.zip && python3 -m zipfile -e /tmp/a4k.zip "$SH" && rm -f /tmp/a4k.zip || true
 fi
 
@@ -66,4 +96,4 @@ if [ ! -f "$SH/CfL_Prediction.glsl" ]; then
 fi
 
 ELAPSED=$((SECONDS - START_TIME))
-echo "Kurulum tamamlandi! En guclu GPU otomatik secimi aktif. (Toplam sure: ${ELAPSED} sn)"
+echo "3/4 TAMAM: Kurulum tamamlandi! (Sure: ${ELAPSED}s)"
